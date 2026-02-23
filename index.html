@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yasha | Backend Engineer</title>
+    <meta
+      name="description"
+      content="Backend Engineer specializing in scalable multi-tenant SaaS systems, Laravel, stock control logic and ledger-safe accounting."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: { extend: { fontFamily: { sans: ["Inter", "sans-serif"] } } },
+      };
+    </script>
+
+    <!-- ⚡ Must be inline — applies saved theme BEFORE paint to prevent white flash on reload -->
+    <script>
+      (function () {
+        const saved = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        if (saved === "dark" || (!saved && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body
+    class="bg-white dark:bg-gray-950 text-gray-800 dark:text-gray-200 transition-colors duration-500"
+  >
+    <!-- Scroll progress bar -->
+    <div id="progress-bar"></div>
+
+    <!-- ═══════════ NAVBAR ═══════════ -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300">
+      <div
+        class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <!-- Logo -->
+        <a
+          href="#"
+          class="text-xl font-bold tracking-tight group flex items-center gap-2"
+        >
+          <span
+            class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white text-sm font-black transition-transform group-hover:rotate-12"
+            >Y</span
+          >
+          <span>Yasha</span>
+        </a>
+
+        <!-- Nav links -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a
+            href="#about"
+            class="nav-link text-sm font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            >About</a
+          >
+          <a
+            href="#architecture"
+            class="nav-link text-sm font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            >Approach</a
+          >
+          <a
+            href="#projects"
+            class="nav-link text-sm font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            >Projects</a
+          >
+          <a
+            href="#contact"
+            class="nav-link text-sm font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            >Contact</a
+          >
+        </nav>
+
+        <!-- Theme toggle pill -->
+        <div class="flex items-center gap-3">
+          <span id="theme-toggle-label">Light</span>
+          <button
+            id="theme-toggle"
+            onclick="toggleTheme()"
+            title="Toggle dark mode"
+            aria-label="Toggle dark mode"
+          ></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <section
+      class="relative min-h-screen flex items-center justify-center text-center px-6 overflow-hidden bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950"
+    >
+      <!-- Floating orbs -->
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+
+      <!-- Particle canvas -->
+      <canvas id="particle-canvas"></canvas>
+
+      <!-- Hero content -->
+      <div class="relative z-10 max-w-4xl mx-auto">
+        <!-- Badge -->
+        <div
+          class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-sm font-medium mb-8"
+        >
+          <span
+            class="w-2 h-2 rounded-full bg-blue-500 animate-ping inline-block"
+          ></span>
+          Available for freelance work
+        </div>
+
+        <!-- Main heading + typewriter -->
+        <h2
+          class="text-5xl md:text-7xl font-black leading-tight tracking-tight reveal reveal-delay-1"
+        >
+          Backend Engineer<br />
+          <span class="gradient-text" id="typewriter-target"></span>
+        </h2>
+
+        <!-- Sub text -->
+        <p
+          class="mt-6 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed reveal reveal-delay-2"
+        >
+          I design scalable multi-tenant systems with clean database
+          architecture, stock control logic, and ledger-safe accounting
+          structures.
+        </p>
+
+        <!-- CTA buttons -->
+        <div
+          class="mt-10 flex flex-wrap justify-center gap-4 reveal reveal-delay-3"
+        >
+          <a
+            href="#projects"
+            class="px-7 py-3.5 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 shadow-lg shadow-blue-500/30 transition-all hover:-translate-y-1 hover:shadow-blue-500/50"
+          >
+            View My Work →
+          </a>
+          <a
+            href="https://github.com/YOUR_GITHUB"
+            target="_blank"
+            class="px-7 py-3.5 border-2 border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-500 rounded-xl font-semibold hover:bg-blue-50 dark:hover:bg-blue-950 transition-all hover:-translate-y-1"
+          >
+            GitHub Profile
+          </a>
+        </div>
+
+        <!-- Quick stats -->
+        <div
+          class="mt-16 flex flex-wrap justify-center gap-12 reveal reveal-delay-4"
+        >
+          <div>
+            <div class="stat-num" data-count="3">0</div>
+            <div class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+              Years Experience
+            </div>
+          </div>
+          <div>
+            <div class="stat-num" data-count="10">0</div>
+            <div class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+              Projects Built
+            </div>
+          </div>
+          <div>
+            <div class="stat-num" data-count="5">0</div>
+            <div class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+              SaaS Systems
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll hint -->
+      <div
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-400 text-xs animate-bounce"
+      >
+        <span>Scroll down</span>
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 9l-7 7-7-7"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ═══════════ ABOUT ═══════════ -->
+    <section id="about" class="py-28 px-6 text-center">
+      <div class="max-w-4xl mx-auto">
+        <h3 class="text-4xl font-bold mb-4 section-title reveal">About Me</h3>
+        <p
+          class="mt-8 leading-relaxed text-gray-600 dark:text-gray-400 text-lg reveal reveal-delay-1"
+        >
+          Backend-focused developer specialising in
+          <strong class="text-gray-800 dark:text-gray-200">Laravel</strong> and
+          business-driven systems. My work focuses on multi-business
+          architecture, stock movement tracking, ledger logic, and scalable SaaS
+          foundations for real-world businesses.
+        </p>
+
+        <!-- Skill tags -->
+        <div
+          class="mt-10 flex flex-wrap justify-center gap-3 reveal reveal-delay-2"
+        >
+          <span class="skill-tag">Laravel</span>
+          <span class="skill-tag">PHP</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">Multi-tenancy</span>
+          <span class="skill-tag">SaaS Architecture</span>
+          <span class="skill-tag">Stock Systems</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Redis</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ APPROACH ═══════════ -->
+    <section id="architecture" class="py-28 bg-gray-50 dark:bg-gray-900 px-6">
+      <div class="max-w-5xl mx-auto text-center">
+        <h3 class="text-4xl font-bold mb-4 section-title reveal">
+          How I Build Systems
+        </h3>
+
+        <div class="mt-16 grid md:grid-cols-2 gap-8 text-left">
+          <div class="animated-border card-hover p-7 reveal stagger-child">
+            <div
+              class="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-blue-600 dark:text-blue-400 text-xl mb-5"
+            >
+              🗄️
+            </div>
+            <h4 class="font-bold text-lg mb-3 dark:text-white">
+              System-First Design
+            </h4>
+            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+              Database structure and business rules are defined before UI.
+              Scalability and data integrity come first — always.
+            </p>
+          </div>
+
+          <div class="animated-border card-hover p-7 reveal stagger-child">
+            <div
+              class="w-11 h-11 rounded-xl bg-purple-100 dark:bg-purple-950 flex items-center justify-center text-purple-600 dark:text-purple-400 text-xl mb-5"
+            >
+              🏢
+            </div>
+            <h4 class="font-bold text-lg mb-3 dark:text-white">
+              Multi-Tenant Architecture
+            </h4>
+            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+              Business data isolation with structured relationships and future
+              SaaS scalability baked into the foundation.
+            </p>
+          </div>
+
+          <div class="animated-border card-hover p-7 reveal stagger-child">
+            <div
+              class="w-11 h-11 rounded-xl bg-cyan-100 dark:bg-cyan-950 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-xl mb-5"
+            >
+              📦
+            </div>
+            <h4 class="font-bold text-lg mb-3 dark:text-white">
+              Controlled Stock Logic
+            </h4>
+            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+              Stock movement is logged through transactions (purchase, sale,
+              return) to guarantee accuracy at every step.
+            </p>
+          </div>
+
+          <div class="animated-border card-hover p-7 reveal stagger-child">
+            <div
+              class="w-11 h-11 rounded-xl bg-green-100 dark:bg-green-950 flex items-center justify-center text-green-600 dark:text-green-400 text-xl mb-5"
+            >
+              📊
+            </div>
+            <h4 class="font-bold text-lg mb-3 dark:text-white">
+              Ledger-Safe Accounting
+            </h4>
+            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+              Customer balances and adjustments calculated through structured
+              financial logic you can audit and trust.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ PROJECTS ═══════════ -->
+    <section id="projects" class="py-28 px-6">
+      <div class="max-w-6xl mx-auto">
+        <h3 class="text-4xl font-bold text-center mb-4 section-title reveal">
+          Key Projects
+        </h3>
+
+        <div class="mt-16 grid md:grid-cols-2 gap-10">
+          <!-- Project 1 -->
+          <div class="animated-border card-hover p-8 reveal stagger-child">
+            <div class="flex items-center gap-3 mb-6">
+              <div
+                class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xl"
+              >
+                🛒
+              </div>
+              <div>
+                <h4 class="text-xl font-bold dark:text-white">
+                  POS SaaS Platform
+                </h4>
+                <span class="text-xs text-blue-500 font-medium"
+                  >Laravel · MySQL · Multi-tenant</span
+                >
+              </div>
+            </div>
+            <ul class="text-gray-600 dark:text-gray-400 space-y-2.5">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-500 mt-0.5">✓</span> Role-based
+                authentication (Admin / Vendor)
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-500 mt-0.5">✓</span> Multi-business
+                isolation logic
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-500 mt-0.5">✓</span> Stock flow
+                architecture with movement logging
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-500 mt-0.5">✓</span> Ledger-based balance
+                system
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-500 mt-0.5">✓</span> Designed for SaaS
+                scalability
+              </li>
+            </ul>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="animated-border card-hover p-8 reveal stagger-child">
+            <div class="flex items-center gap-3 mb-6">
+              <div
+                class="w-12 h-12 rounded-xl bg-purple-600 flex items-center justify-center text-white text-xl"
+              >
+                🤖
+              </div>
+              <div>
+                <h4 class="text-xl font-bold dark:text-white">
+                  AI Utility Platform
+                </h4>
+                <span class="text-xs text-purple-500 font-medium"
+                  >API Integration · AI Services</span
+                >
+              </div>
+            </div>
+            <ul class="text-gray-600 dark:text-gray-400 space-y-2.5">
+              <li class="flex items-start gap-2">
+                <span class="text-purple-500 mt-0.5">✓</span> Text-to-speech
+                integration
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-purple-500 mt-0.5">✓</span> Speech-to-text
+                processing
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-purple-500 mt-0.5">✓</span> Image-to-text
+                functionality
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-purple-500 mt-0.5">✓</span> API-based service
+                integration
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ CONTACT ═══════════ -->
+    <section id="contact" class="py-28 bg-gray-50 dark:bg-gray-900 px-6">
+      <div class="max-w-2xl mx-auto text-center">
+        <h3 class="text-4xl font-bold mb-4 section-title reveal">
+          Work With Me
+        </h3>
+        <p
+          class="mt-8 text-gray-600 dark:text-gray-400 mb-10 text-lg reveal reveal-delay-1"
+        >
+          Looking to build structured and scalable business software? Let's talk
+          about your next project.
+        </p>
+
+        <!-- Contact form -->
+        <form
+          id="contact-form"
+          class="text-left space-y-5 reveal reveal-delay-2"
+          onsubmit="handleContact(event)"
+        >
+          <div class="grid md:grid-cols-2 gap-5">
+            <div>
+              <label
+                class="block text-sm font-medium mb-1.5 text-gray-700 dark:text-gray-300"
+                >Name</label
+              >
+              <input
+                type="text"
+                id="contact-name"
+                placeholder="Your name"
+                class="form-input"
+                required
+              />
+            </div>
+            <div>
+              <label
+                class="block text-sm font-medium mb-1.5 text-gray-700 dark:text-gray-300"
+                >Email</label
+              >
+              <input
+                type="email"
+                id="contact-email"
+                placeholder="you@example.com"
+                class="form-input"
+                required
+              />
+            </div>
+          </div>
+          <div>
+            <label
+              class="block text-sm font-medium mb-1.5 text-gray-700 dark:text-gray-300"
+              >Message</label
+            >
+            <textarea
+              id="contact-message"
+              rows="5"
+              placeholder="Tell me about your project..."
+              class="form-input resize-none"
+              required
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            id="contact-btn"
+            class="w-full py-3.5 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-1 hover:shadow-blue-500/40"
+          >
+            Send Message →
+          </button>
+          <div
+            id="contact-feedback"
+            class="text-center text-sm font-medium hidden"
+          ></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer
+      class="py-8 text-center text-sm text-gray-400 dark:text-gray-600 border-t border-gray-100 dark:border-gray-800"
+    >
+      <p>© 2026 Yasha — Backend Systems Engineer &nbsp;·&nbsp; Built with ❤️</p>
+    </footer>
+
+    <!-- External script — deferred so DOM is ready -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
