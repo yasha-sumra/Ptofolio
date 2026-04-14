@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -22,465 +22,347 @@
     <script>
       tailwind.config = {
         darkMode: "class",
-        theme: { extend: { fontFamily: { sans: ["Inter", "sans-serif"] } } },
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["'Space Grotesk'", "sans-serif"],
+            },
+            boxShadow: {
+              neo: "5px 5px 0px 0px rgba(0,0,0,1)",
+              "neo-lg": "8px 8px 0px 0px rgba(0,0,0,1)",
+              "neo-dark": "5px 5px 0px 0px rgba(255,255,255,1)",
+              "neo-lg-dark": "8px 8px 0px 0px rgba(255,255,255,1)",
+            },
+            colors: {
+              neo: {
+                bg: "#FFFBEB",
+                lime: "#A3E635",
+                pink: "#F472B6",
+                cyan: "#22D3EE",
+                yellow: "#FACC15",
+                black: "#000000",
+              },
+            },
+          },
+        },
       };
     </script>
 
-    <!-- ⚡ Must be inline — applies saved theme BEFORE paint to prevent white flash on reload -->
+    <!-- ⚡ Theme Guard -->
     <script>
       (function () {
         const saved = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         if (saved === "dark" || (!saved && prefersDark)) {
           document.documentElement.classList.add("dark");
         }
       })();
     </script>
 
-    <!-- External stylesheet -->
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body
-    class="bg-white dark:bg-gray-950 text-gray-800 dark:text-gray-200 transition-colors duration-500"
+    class="bg-neo-bg dark:bg-[#0A0A0A] text-black dark:text-white transition-colors duration-200 selection:bg-neo-lime"
   >
     <!-- Scroll progress bar -->
     <div id="progress-bar"></div>
 
     <!-- ═══════════ NAVBAR ═══════════ -->
-    <header id="navbar" class="fixed w-full z-50 transition-all duration-300">
+    <header id="navbar" class="fixed w-full z-50 p-4 transition-all duration-300">
       <div
-        class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center"
+        class="max-w-6xl mx-auto px-6 py-3 bg-white dark:bg-black border-2 border-black dark:border-white shadow-neo dark:shadow-neo-dark flex justify-between items-center transition-all"
       >
         <!-- Logo -->
         <a
           href="#"
-          class="text-xl font-bold tracking-tight group flex items-center gap-2"
+          class="text-xl font-black tracking-tighter uppercase italic flex items-center gap-2 group"
         >
-          <span
-            class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white text-sm font-black transition-transform group-hover:rotate-12"
-            >Y</span
-          >
-          <span>Yasha</span>
+          <span class="bg-neo-yellow px-2 border-2 border-black transform group-hover:rotate-6 transition-transform">Y</span>
+          <span>YASHA.SYS</span>
         </a>
 
         <!-- Nav links -->
-        <nav class="hidden md:flex items-center space-x-8">
+        <nav class="hidden md:flex items-center space-x-2">
           <a
             href="#about"
-            class="nav-link text-sm font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            class="px-3 py-1 font-bold text-sm uppercase tracking-tight hover:bg-neo-cyan border-2 border-transparent hover:border-black transition-all"
             >About</a
           >
           <a
             href="#architecture"
-            class="nav-link text-sm font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            class="px-3 py-1 font-bold text-sm uppercase tracking-tight hover:bg-neo-pink border-2 border-transparent hover:border-black transition-all"
             >Approach</a
           >
           <a
             href="#projects"
-            class="nav-link text-sm font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            >Projects</a
+            class="px-3 py-1 font-bold text-sm uppercase tracking-tight hover:bg-neo-lime border-2 border-transparent hover:border-black transition-all"
+            >Works</a
           >
           <a
             href="#contact"
-            class="nav-link text-sm font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+            class="px-3 py-1 bg-black text-white dark:bg-white dark:text-black font-bold text-sm uppercase tracking-tight border-2 border-black hover:bg-neo-yellow hover:text-black transition-all"
             >Contact</a
           >
         </nav>
 
-        <!-- Theme toggle pill -->
-        <div class="flex items-center gap-3">
-          <span id="theme-toggle-label">Light</span>
+        <!-- Theme toggle -->
+        <div class="flex items-center gap-4">
           <button
             id="theme-toggle"
             onclick="toggleTheme()"
-            title="Toggle dark mode"
-            aria-label="Toggle dark mode"
+            class="relative"
+            title="Toggle theme"
           ></button>
         </div>
       </div>
     </header>
 
     <!-- ═══════════ HERO ═══════════ -->
-    <section
-      class="relative min-h-screen flex items-center justify-center text-center px-6 overflow-hidden bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950"
-    >
-      <!-- Floating orbs -->
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
+    <section class="min-h-screen flex items-center justify-center pt-24 pb-12 px-6">
+      <div class="max-w-5xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Side: Text -->
+        <div class="lg:col-span-12 text-center reveal">
+          <div class="inline-block bg-neo-lime border-2 border-black px-4 py-1 mb-6 font-black uppercase tracking-widest text-sm shadow-neo -rotate-2">
+            Available for hire
+          </div>
+          
+          <h1 class="text-7xl md:text-[120px] font-black leading-[0.85] tracking-tighter uppercase italic mb-8">
+            Backend <br />
+            <span class="text-neo-pink">Systems</span> <br />
+            <span class="relative">
+              Engineer
+              <span class="absolute -bottom-2 left-0 w-full h-8 bg-neo-yellow -z-10 transform -rotate-1"></span>
+            </span>
+          </h1>
 
-      <!-- Particle canvas -->
-      <canvas id="particle-canvas"></canvas>
+          <div class="max-w-2xl mx-auto mb-12">
+            <p class="text-xl md:text-2xl font-bold leading-tight">
+              I build <span class="underline decoration-4 decoration-neo-cyan">ledger-safe</span> architectures and multi-tenant SaaS structures that scale without breaking.
+            </p>
+          </div>
 
-      <!-- Hero content -->
-      <div class="relative z-10 max-w-4xl mx-auto">
-        <!-- Badge -->
-        <div
-          class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-sm font-medium mb-8"
-        >
-          <span
-            class="w-2 h-2 rounded-full bg-blue-500 animate-ping inline-block"
-          ></span>
-          Available for freelance work
+          <div class="flex flex-wrap justify-center gap-6">
+            <!-- Tactile Button -->
+            <a href="#projects" class="group relative inline-block">
+              <span class="absolute inset-0 bg-black border-2 border-black translate-x-1 translate-y-1"></span>
+              <span class="relative block bg-neo-cyan border-2 border-black px-8 py-4 font-black uppercase tracking-widest text-lg group-hover:translate-x-1 group-hover:translate-y-1 transition-transform">
+                View Works →
+              </span>
+            </a>
+            
+            <a href="https://github.com" class="group relative inline-block text-black dark:text-white">
+              <span class="absolute inset-0 bg-black dark:bg-white translate-x-1 translate-y-1"></span>
+              <span class="relative block bg-white dark:bg-black border-2 border-black dark:border-white px-8 py-4 font-black uppercase tracking-widest text-lg group-hover:translate-x-1 group-hover:translate-y-1 transition-transform">
+                GitHub Repo
+              </span>
+            </a>
+          </div>
+
+          <!-- Stats Ticker -->
+          <div class="mt-20 flex flex-wrap justify-center gap-px bg-black border-2 border-black shadow-neo">
+             <div class="bg-white dark:bg-black p-6 flex-1 min-w-[140px]">
+                <div class="text-5xl font-black italic mb-1" data-count="3">0</div>
+                <div class="text-xs font-bold uppercase opacity-60">Years XP</div>
+             </div>
+             <div class="bg-neo-yellow p-6 flex-1 min-w-[140px] text-black">
+                <div class="text-5xl font-black italic mb-1" data-count="12">0</div>
+                <div class="text-xs font-bold uppercase opacity-80">SaaS Built</div>
+             </div>
+             <div class="bg-white dark:bg-black p-6 flex-1 min-w-[140px]">
+                <div class="text-5xl font-black italic mb-1" data-count="20">0</div>
+                <div class="text-xs font-bold uppercase opacity-60">API Logic</div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ ABOUT ═══════════ -->
+    <section id="about" class="py-24 px-6 bg-neo-pink dark:bg-[#1A1A1A] border-y-2 border-black">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div class="reveal">
+          <h2 class="text-6xl font-black uppercase tracking-tighter italic mb-8 underline decoration-8 decoration-black">
+            System Logic <br/> Over Glitz.
+          </h2>
+          <div class="space-y-6 text-xl font-bold leading-tight">
+            <p>
+              I solve the boring problems that keep CTOs awake. Data consistency, distributed logic, and ledger integrity.
+            </p>
+            <p>
+              My process is about <span class="bg-black text-white px-2 italic">predictability</span>. A system that behaves the same way at 10 requests and 10 million.
+            </p>
+          </div>
         </div>
 
-        <!-- Main heading + typewriter -->
-        <h2
-          class="text-5xl md:text-7xl font-black leading-tight tracking-tight reveal reveal-delay-1"
-        >
-          Backend Engineer<br />
-          <span class="gradient-text" id="typewriter-target"></span>
+        <!-- Skills Wall -->
+        <div class="reveal grid grid-cols-2 gap-4">
+           <div class="bg-neo-lime border-2 border-black p-4 shadow-neo -rotate-3 hover:rotate-0 transition-transform cursor-default">
+              <span class="font-black uppercase tracking-widest text-sm">Node.js · NestJS</span>
+           </div>
+           <div class="bg-neo-cyan border-2 border-black p-4 shadow-neo rotate-2 hover:rotate-0 transition-transform cursor-default">
+              <span class="font-black uppercase tracking-widest text-sm">PostgreSQL · Redis</span>
+           </div>
+           <div class="bg-neo-yellow border-2 border-black p-4 shadow-neo -rotate-1 hover:rotate-0 transition-transform cursor-default">
+              <span class="font-black uppercase tracking-widest text-sm">Microservices</span>
+           </div>
+           <div class="bg-white border-2 border-black p-4 shadow-neo rotate-3 hover:rotate-0 transition-transform cursor-default text-black">
+              <span class="font-black uppercase tracking-widest text-sm">Event Sourcing</span>
+           </div>
+           <div class="bg-black text-white border-2 border-neo-cyan p-4 shadow-neo -rotate-2 hover:rotate-0 transition-transform cursor-default col-span-2 text-center font-black uppercase tracking-widest text-sm italic">
+              Multi-Tenant / Ledger Design
+           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ ARCHITECTURE / APPROACH ═══════════ -->
+    <section id="architecture" class="py-24 px-6 bg-white dark:bg-[#050505]">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-5xl md:text-7xl font-black uppercase tracking-tighter italic mb-16 text-center">
+          The <span class="bg-neo-cyan px-4 border-2 border-black shadow-neo">Logic</span> Layer
         </h2>
 
-        <!-- Sub text -->
-        <p
-          class="mt-6 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed reveal reveal-delay-2"
-        >
-          I design scalable multi-tenant systems with clean database
-          architecture, stock control logic, and ledger-safe accounting
-          structures.
-        </p>
-
-        <!-- CTA buttons -->
-        <div
-          class="mt-10 flex flex-wrap justify-center gap-4 reveal reveal-delay-3"
-        >
-          <a
-            href="#projects"
-            class="px-7 py-3.5 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 shadow-lg shadow-blue-500/30 transition-all hover:-translate-y-1 hover:shadow-blue-500/50"
-          >
-            View My Work →
-          </a>
-          <a
-            href="https://github.com/YOUR_GITHUB"
-            target="_blank"
-            class="px-7 py-3.5 border-2 border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-500 rounded-xl font-semibold hover:bg-blue-50 dark:hover:bg-blue-950 transition-all hover:-translate-y-1"
-          >
-            GitHub Profile
-          </a>
-        </div>
-
-        <!-- Quick stats -->
-        <div
-          class="mt-16 flex flex-wrap justify-center gap-12 reveal reveal-delay-4"
-        >
-          <div>
-            <div class="stat-num" data-count="3">0</div>
-            <div class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-              Years Experience
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div class="group relative reveal">
+            <div class="absolute inset-0 bg-black translate-x-1 translate-y-1"></div>
+            <div class="relative bg-white dark:bg-black border-2 border-black dark:border-white p-8 group-hover:bg-neo-lime transition-colors">
+              <div class="text-4xl font-black italic mb-6">01.</div>
+              <h3 class="text-2xl font-black uppercase mb-4">Schema Design</h3>
+              <p class="font-bold opacity-80">Strict relational structures that prevent orphan data and ensure referential integrity.</p>
             </div>
           </div>
-          <div>
-            <div class="stat-num" data-count="10">0</div>
-            <div class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-              Projects Built
+
+          <!-- Card 2 -->
+          <div class="group relative reveal stagger-child">
+            <div class="absolute inset-0 bg-black translate-x-1 translate-y-1"></div>
+            <div class="relative bg-white dark:bg-black border-2 border-black dark:border-white p-8 group-hover:bg-neo-pink transition-colors">
+              <div class="text-4xl font-black italic mb-6">02.</div>
+              <h3 class="text-2xl font-black uppercase mb-4">Atomic Logic</h3>
+              <p class="font-bold opacity-80">Ledger-first implementations. If it involves money or count, it must be atomic.</p>
             </div>
           </div>
-          <div>
-            <div class="stat-num" data-count="5">0</div>
-            <div class="text-sm text-gray-500 dark:text-gray-400 mt-1">
-              SaaS Systems
+
+          <!-- Card 3 -->
+          <div class="group relative reveal stagger-child">
+            <div class="absolute inset-0 bg-black translate-x-1 translate-y-1"></div>
+            <div class="relative bg-white dark:bg-black border-2 border-black dark:border-white p-8 group-hover:bg-neo-yellow transition-colors">
+              <div class="text-4xl font-black italic mb-6">03.</div>
+              <h3 class="text-2xl font-black uppercase mb-4">Scale Control</h3>
+              <p class="font-bold opacity-80">Horizontal scaling strategies using Redis read-replicas and isolated worker threads.</p>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Scroll hint -->
-      <div
-        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-400 text-xs animate-bounce"
-      >
-        <span>Scroll down</span>
-        <svg
-          class="w-4 h-4"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M19 9l-7 7-7-7"
-          />
-        </svg>
-      </div>
-    </section>
-
-    <!-- ═══════════ ABOUT ═══════════ -->
-    <section id="about" class="py-28 px-6 text-center">
-      <div class="max-w-4xl mx-auto">
-        <h3 class="text-4xl font-bold mb-4 section-title reveal">About Me</h3>
-        <p
-          class="mt-8 leading-relaxed text-gray-600 dark:text-gray-400 text-lg reveal reveal-delay-1"
-        >
-          Backend-focused developer specialising in
-          <strong class="text-gray-800 dark:text-gray-200">Laravel</strong> and
-          business-driven systems. My work focuses on multi-business
-          architecture, stock movement tracking, ledger logic, and scalable SaaS
-          foundations for real-world businesses.
-        </p>
-
-        <!-- Skill tags -->
-        <div
-          class="mt-10 flex flex-wrap justify-center gap-3 reveal reveal-delay-2"
-        >
-          <span class="skill-tag">Laravel</span>
-          <span class="skill-tag">PHP</span>
-          <span class="skill-tag">MySQL</span>
-          <span class="skill-tag">REST APIs</span>
-          <span class="skill-tag">Multi-tenancy</span>
-          <span class="skill-tag">SaaS Architecture</span>
-          <span class="skill-tag">Stock Systems</span>
-          <span class="skill-tag">Git</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">Redis</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ APPROACH ═══════════ -->
-    <section id="architecture" class="py-28 bg-gray-50 dark:bg-gray-900 px-6">
-      <div class="max-w-5xl mx-auto text-center">
-        <h3 class="text-4xl font-bold mb-4 section-title reveal">
-          How I Build Systems
-        </h3>
-
-        <div class="mt-16 grid md:grid-cols-2 gap-8 text-left">
-          <div class="animated-border card-hover p-7 reveal stagger-child">
-            <div
-              class="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-blue-600 dark:text-blue-400 text-xl mb-5"
-            >
-              🗄️
-            </div>
-            <h4 class="font-bold text-lg mb-3 dark:text-white">
-              System-First Design
-            </h4>
-            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
-              Database structure and business rules are defined before UI.
-              Scalability and data integrity come first — always.
-            </p>
-          </div>
-
-          <div class="animated-border card-hover p-7 reveal stagger-child">
-            <div
-              class="w-11 h-11 rounded-xl bg-purple-100 dark:bg-purple-950 flex items-center justify-center text-purple-600 dark:text-purple-400 text-xl mb-5"
-            >
-              🏢
-            </div>
-            <h4 class="font-bold text-lg mb-3 dark:text-white">
-              Multi-Tenant Architecture
-            </h4>
-            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
-              Business data isolation with structured relationships and future
-              SaaS scalability baked into the foundation.
-            </p>
-          </div>
-
-          <div class="animated-border card-hover p-7 reveal stagger-child">
-            <div
-              class="w-11 h-11 rounded-xl bg-cyan-100 dark:bg-cyan-950 flex items-center justify-center text-cyan-600 dark:text-cyan-400 text-xl mb-5"
-            >
-              📦
-            </div>
-            <h4 class="font-bold text-lg mb-3 dark:text-white">
-              Controlled Stock Logic
-            </h4>
-            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
-              Stock movement is logged through transactions (purchase, sale,
-              return) to guarantee accuracy at every step.
-            </p>
-          </div>
-
-          <div class="animated-border card-hover p-7 reveal stagger-child">
-            <div
-              class="w-11 h-11 rounded-xl bg-green-100 dark:bg-green-950 flex items-center justify-center text-green-600 dark:text-green-400 text-xl mb-5"
-            >
-              📊
-            </div>
-            <h4 class="font-bold text-lg mb-3 dark:text-white">
-              Ledger-Safe Accounting
-            </h4>
-            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
-              Customer balances and adjustments calculated through structured
-              financial logic you can audit and trust.
-            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════ PROJECTS ═══════════ -->
-    <section id="projects" class="py-28 px-6">
+    <!-- ═══════════ WORKS / PROJECTS ═══════════ -->
+    <section id="projects" class="py-24 px-6 bg-neo-bg dark:bg-[#0A0A0A] border-y-2 border-black">
       <div class="max-w-6xl mx-auto">
-        <h3 class="text-4xl font-bold text-center mb-4 section-title reveal">
-          Key Projects
-        </h3>
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+          <h2 class="text-6xl md:text-8xl font-black uppercase tracking-tighter italic reveal leading-none">
+            The <br/> Registry.
+          </h2>
+          <div class="bg-black text-white px-6 py-2 border-2 border-neo-cyan font-black uppercase tracking-widest text-sm shadow-neo">
+             Filtered by Success
+          </div>
+        </div>
 
-        <div class="mt-16 grid md:grid-cols-2 gap-10">
-          <!-- Project 1 -->
-          <div class="animated-border card-hover p-8 reveal stagger-child">
-            <div class="flex items-center gap-3 mb-6">
-              <div
-                class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xl"
-              >
-                🛒
-              </div>
-              <div>
-                <h4 class="text-xl font-bold dark:text-white">
-                  POS SaaS Platform
-                </h4>
-                <span class="text-xs text-blue-500 font-medium"
-                  >Laravel · MySQL · Multi-tenant</span
-                >
-              </div>
+        <div class="grid md:grid-cols-2 gap-12">
+          <!-- Project Card 1 -->
+          <div class="group reveal">
+            <div class="relative bg-white dark:bg-[#111] border-2 border-black dark:border-white shadow-neo hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all overflow-hidden cursor-pointer">
+               <div class="h-64 bg-neo-cyan border-b-2 border-black flex items-center justify-center p-8 overflow-hidden">
+                  <div class="bg-black p-4 rotate-3 group-hover:rotate-0 transition-transform">
+                      <span class="text-white font-black text-4xl uppercase tracking-widest italic">Ledger v2</span>
+                  </div>
+               </div>
+               <div class="p-8">
+                  <div class="flex justify-between items-start mb-4">
+                     <h3 class="text-3xl font-black uppercase italic">AtomicFin</h3>
+                     <span class="text-xs font-black bg-neo-lime border-2 border-black px-2">FinTech</span>
+                  </div>
+                  <p class="font-bold opacity-80 mb-6 leading-tight">A multi-currency ledger implementation for cross-border settlements with 100% data auditability.</p>
+                  <div class="flex gap-2">
+                     <span class="text-[10px] font-black border-2 border-black px-2 py-0.5">NestJS</span>
+                     <span class="text-[10px] font-black border-2 border-black px-2 py-0.5">Redis</span>
+                  </div>
+               </div>
             </div>
-            <ul class="text-gray-600 dark:text-gray-400 space-y-2.5">
-              <li class="flex items-start gap-2">
-                <span class="text-blue-500 mt-0.5">✓</span> Role-based
-                authentication (Admin / Vendor)
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-blue-500 mt-0.5">✓</span> Multi-business
-                isolation logic
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-blue-500 mt-0.5">✓</span> Stock flow
-                architecture with movement logging
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-blue-500 mt-0.5">✓</span> Ledger-based balance
-                system
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-blue-500 mt-0.5">✓</span> Designed for SaaS
-                scalability
-              </li>
-            </ul>
           </div>
 
-          <!-- Project 2 -->
-          <div class="animated-border card-hover p-8 reveal stagger-child">
-            <div class="flex items-center gap-3 mb-6">
-              <div
-                class="w-12 h-12 rounded-xl bg-purple-600 flex items-center justify-center text-white text-xl"
-              >
-                🤖
-              </div>
-              <div>
-                <h4 class="text-xl font-bold dark:text-white">
-                  AI Utility Platform
-                </h4>
-                <span class="text-xs text-purple-500 font-medium"
-                  >API Integration · AI Services</span
-                >
-              </div>
+          <!-- Project Card 2 -->
+          <div class="group reveal stagger-child">
+            <div class="relative bg-white dark:bg-[#111] border-2 border-black dark:border-white shadow-neo hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all overflow-hidden cursor-pointer">
+               <div class="h-64 bg-neo-pink border-b-2 border-black flex items-center justify-center p-8 overflow-hidden">
+                  <div class="bg-black p-4 -rotate-3 group-hover:rotate-0 transition-transform">
+                      <span class="text-white font-black text-4xl uppercase tracking-widest italic">Tenant.Log</span>
+                  </div>
+               </div>
+               <div class="p-8">
+                  <div class="flex justify-between items-start mb-4">
+                     <h3 class="text-3xl font-black uppercase italic">SaaS Core</h3>
+                     <span class="text-xs font-black bg-neo-cyan border-2 border-black px-2">E-Commerce</span>
+                  </div>
+                  <p class="font-bold opacity-80 mb-6 leading-tight">Shared-database multitenancy logic with robust isolation and dynamic schema management.</p>
+                  <div class="flex gap-2">
+                     <span class="text-[10px] font-black border-2 border-black px-2 py-0.5">PostgreSQL</span>
+                     <span class="text-[10px] font-black border-2 border-black px-2 py-0.5">Docker</span>
+                  </div>
+               </div>
             </div>
-            <ul class="text-gray-600 dark:text-gray-400 space-y-2.5">
-              <li class="flex items-start gap-2">
-                <span class="text-purple-500 mt-0.5">✓</span> Text-to-speech
-                integration
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-purple-500 mt-0.5">✓</span> Speech-to-text
-                processing
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-purple-500 mt-0.5">✓</span> Image-to-text
-                functionality
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-purple-500 mt-0.5">✓</span> API-based service
-                integration
-              </li>
-            </ul>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ═══════════ CONTACT ═══════════ -->
-    <section id="contact" class="py-28 bg-gray-50 dark:bg-gray-900 px-6">
-      <div class="max-w-2xl mx-auto text-center">
-        <h3 class="text-4xl font-bold mb-4 section-title reveal">
-          Work With Me
-        </h3>
-        <p
-          class="mt-8 text-gray-600 dark:text-gray-400 mb-10 text-lg reveal reveal-delay-1"
-        >
-          Looking to build structured and scalable business software? Let's talk
-          about your next project.
-        </p>
+    <section id="contact" class="py-24 bg-white dark:bg-[#0A0A0A] px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-neo-bg dark:bg-[#111] border-2 border-black dark:border-white shadow-neo p-12 reveal">
+          <h3 class="text-5xl font-black uppercase tracking-tighter italic mb-12">
+            Initiate <br/> <span class="bg-neo-pink px-2">Handshake.</span>
+          </h3>
 
-        <!-- Contact form -->
-        <form
-          id="contact-form"
-          class="text-left space-y-5 reveal reveal-delay-2"
-          onsubmit="handleContact(event)"
-        >
-          <div class="grid md:grid-cols-2 gap-5">
-            <div>
-              <label
-                class="block text-sm font-medium mb-1.5 text-gray-700 dark:text-gray-300"
-                >Name</label
-              >
-              <input
-                type="text"
-                id="contact-name"
-                placeholder="Your name"
-                class="form-input"
-                required
-              />
+          <form id="contact-form" class="space-y-8" onsubmit="handleContact(event)">
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="space-y-2">
+                <label class="font-black uppercase tracking-widest text-[10px]">Registry Name</label>
+                <input type="text" placeholder="IDENTITY" class="w-full bg-white dark:bg-black border-2 border-black px-4 py-3 font-bold outline-none focus:bg-neo-yellow transition-colors" required />
+              </div>
+              <div class="space-y-2">
+                <label class="font-black uppercase tracking-widest text-[10px]">Entry Point (Email)</label>
+                <input type="email" placeholder="ADDR@SERVER.COM" class="w-full bg-white dark:bg-black border-2 border-black px-4 py-3 font-bold outline-none focus:bg-neo-cyan transition-colors" required />
+              </div>
             </div>
-            <div>
-              <label
-                class="block text-sm font-medium mb-1.5 text-gray-700 dark:text-gray-300"
-                >Email</label
-              >
-              <input
-                type="email"
-                id="contact-email"
-                placeholder="you@example.com"
-                class="form-input"
-                required
-              />
+            <div class="space-y-2">
+              <label class="font-black uppercase tracking-widest text-[10px]">Packet Data (Message)</label>
+              <textarea rows="4" placeholder="TRANSMIT YOUR MESSAGE..." class="w-full bg-white dark:bg-black border-2 border-black px-4 py-3 font-bold outline-none focus:bg-neo-pink transition-colors resize-none" required></textarea>
             </div>
-          </div>
-          <div>
-            <label
-              class="block text-sm font-medium mb-1.5 text-gray-700 dark:text-gray-300"
-              >Message</label
-            >
-            <textarea
-              id="contact-message"
-              rows="5"
-              placeholder="Tell me about your project..."
-              class="form-input resize-none"
-              required
-            ></textarea>
-          </div>
-          <button
-            type="submit"
-            id="contact-btn"
-            class="w-full py-3.5 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-1 hover:shadow-blue-500/40"
-          >
-            Send Message →
-          </button>
-          <div
-            id="contact-feedback"
-            class="text-center text-sm font-medium hidden"
-          ></div>
-        </form>
+            
+            <button type="submit" id="contact-btn" class="group relative inline-block w-full">
+              <span class="absolute inset-0 bg-black translate-x-1 translate-y-1"></span>
+              <span class="relative block bg-neo-lime py-4 border-2 border-black font-black uppercase tracking-widest text-lg group-hover:translate-x-1 group-hover:translate-y-1 transition-transform">
+                Send Packet →
+              </span>
+            </button>
+            <div id="contact-feedback" class="hidden mt-6 p-4 border-2 border-black font-black uppercase tracking-widest text-center italic"></div>
+          </form>
+        </div>
       </div>
     </section>
 
     <!-- ═══════════ FOOTER ═══════════ -->
-    <footer
-      class="py-8 text-center text-sm text-gray-400 dark:text-gray-600 border-t border-gray-100 dark:border-gray-800"
-    >
-      <p>© 2026 Yasha — Backend Systems Engineer &nbsp;·&nbsp; Built with ❤️</p>
+    <footer class="py-12 text-center bg-black dark:bg-white text-white dark:text-black border-t-2 border-black">
+      <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="font-black uppercase tracking-widest text-sm italic">© 2026 YASHA — BACKEND SYSTEMS ENGINEER</p>
+        <div class="flex gap-4">
+           <a href="#" class="w-10 h-10 border-2 border-white dark:border-black flex items-center justify-center hover:bg-neo-cyan hover:text-black transition-all font-black">GH</a>
+           <a href="#" class="w-10 h-10 border-2 border-white dark:border-black flex items-center justify-center hover:bg-neo-pink hover:text-black transition-all font-black">LI</a>
+           <a href="#" class="w-10 h-10 border-2 border-white dark:border-black flex items-center justify-center hover:bg-neo-yellow hover:text-black transition-all font-black">TW</a>
+        </div>
+      </div>
     </footer>
 
     <!-- External script — deferred so DOM is ready -->
